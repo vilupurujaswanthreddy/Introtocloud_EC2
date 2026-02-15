@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Profile</title>
+</head>
+<body>
+  <h2>User Profile</h2>
+  <h3>Stored Details</h3>
+  <p><b>Username:</b> {{ user["username"] }}</p>
+  <p><b>First name:</b> {{ user["firstname"] }}</p>
+  <p><b>Last name:</b> {{ user["lastname"] }}</p>
+  <p><b>Email:</b> {{ user["email"] }}</p>
+  <p><b>Address:</b> {{ user["address"] }}</p>
+
+  <hr>
+
+  <h3>Upload Limerick.txt</h3>
+  <form method="POST" action="{{ url_for('upload', username=user['username']) }}" enctype="multipart/form-data">
+    <input type="file" name="file" accept=".txt" required>
+    <button type="submit">Upload</button>
+  </form>
+
+  {% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <ul>
+      {% for m in messages %}
+        <li>{{ m }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+
+<h3>Uploaded File Info</h3>
+{% if user["filename"] %}
+  <p><b>Stored file:</b> {{ user["filename"] }}</p>
+  <p><b>Word count:</b> {{ user["wordcount"] }}</p>
+
+  <a href="{{ url_for('download', username=user['username']) }}">
+    <button type="button">Download Uploaded File</button>
+  </a>
+{% else %}
+  <p>No file uploaded yet.</p>
+{% endif %}
+
+  <hr>
+  <a href="{{ url_for('relogin_form') }}">Re-login</a> |
+  <a href="{{ url_for('index') }}">Register another user</a>
+</body>
+</html>
+
